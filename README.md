@@ -26,10 +26,7 @@ VPC `172.16.0.0/16` em `us-east-1`, distribuída em duas zonas de disponibilidad
 ├── providers.tf    # provider AWS + default_tags
 ├── variables.tf    # nomes, ambiente, CIDR
 ├── main.tf         # VPC, subnets, IGW, NAT, route tables, flow logs
-├── outputs.tf      # IDs dos recursos criados
-└── .github/workflows
-    ├── checkov.yaml  # análise de segurança em Pull Requests
-    └── apply.yaml    # terraform apply no push para a main
+└── outputs.tf      # IDs dos recursos criados
 ```
 
 ## Como executar
@@ -45,7 +42,3 @@ terraform apply
 ```
 
 Para remover tudo: `terraform destroy`.
-
-### Via GitHub Actions
-
-Cadastre em *Settings → Secrets and variables → Actions* os secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` e `AWS_SESSION_TOKEN`, e crie o environment `production`. Todo push para a `main` executa o `terraform apply`. Pull Requests passam pelo Checkov.
